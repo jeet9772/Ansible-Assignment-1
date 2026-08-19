@@ -391,7 +391,7 @@ ansible all -m file -a "path=/projects/WebApp state=directory owner=root group=d
 ansible all -m file -a "path=/projects/API state=directory owner=root group=devops-team mode=0775" -b
 ```
 
-**Screenshot 21 - API Directory**
+**Screenshot 19 - API Directory**
 
 ![Screenshot 2026-08-19 at 2 05 07 PM](https://github.com/user-attachments/assets/db1aef65-5d11-48bc-9936-e77967f395e0)
 
@@ -404,7 +404,7 @@ ansible all -m file -a "path=/projects/API state=directory owner=root group=devo
 ansible all -m file -a "path=/projects/Mobile state=directory owner=root group=dev-team mode=0775" -b
 ```
 
-**Screenshot 22 - Mobile Directory**
+**Screenshot 20 - Mobile Directory**
 
 <img width="1440" height="900" alt="Screenshot 2026-08-19 at 2 06 31 PM" src="https://github.com/user-attachments/assets/0a7561d9-8c40-4cc4-893a-595763d08192" />
 
@@ -437,7 +437,7 @@ Verify:
 ansible all -m shell -a "getfacl /projects/WebApp"
 ```
 
-**Screenshot 23 - Project ACL Verification**
+**Screenshot 21 - Project ACL Verification**
 
 <img width="1440" height="900" alt="Screenshot 2026-08-19 at 2 08 11 PM" src="https://github.com/user-attachments/assets/c68bb1e3-c368-408c-9d5f-11e5314d17a5" />
 
@@ -462,7 +462,7 @@ ansible all -m shell -a "setfacl -m g:devops-team:rwx /shared-resources" -b
 ansible all -m shell -a "setfacl -m g:admin-group:rwx /shared-resources" -b
 ```
 
-**Screenshot 24 - Shared Resources**
+**Screenshot 22 - Shared Resources**
 
 <img width="1440" height="900" alt="Screenshot 2026-08-19 at 2 09 36 PM" src="https://github.com/user-attachments/assets/c7344c47-a724-470a-b6ce-e80fb4a611f8" />
 
@@ -483,7 +483,7 @@ devops-team   : rwx
 admin-group   : rwx
 ```
 
-**Screenshot 25 - Shared Resources ACL**
+**Screenshot 23 - Shared Resources ACL**
 
 <img width="1440" height="900" alt="Screenshot 2026-08-19 at 2 11 13 PM" src="https://github.com/user-attachments/assets/9f0ea10c-01dd-4724-bdcc-33d6516c49ea" />
 
@@ -499,8 +499,9 @@ An archive directory was created for completed projects.
 ansible all -m file -a "path=/archive state=directory owner=root group=root mode=0755" -b
 ```
 
-**Screenshot 26 - Archive Directory**
+**Screenshot 24 - Archive Directory**
 
+<img width="1440" height="900" alt="Screenshot 2026-08-19 at 2 11 57 PM" src="https://github.com/user-attachments/assets/fbbea10f-5ccc-43e1-9350-b065f00e19d8" />
 
 
 
@@ -523,9 +524,10 @@ Verify:
 ansible all -m shell -a "ls -ld /archive"
 ```
 
-**Screenshot 27 - Archive Permissions**
+**Screenshot 25 - Archive Permissions**
 
-![Archive permissions](screenshots/27-archive-permissions.png)
+<img width="1440" height="900" alt="Screenshot 2026-08-19 at 2 15 09 PM" src="https://github.com/user-attachments/assets/85f397a2-3573-4e24-835f-a7646ab34eb8" />
+
 
 ---
 
@@ -537,9 +539,10 @@ Admin areas were created for administrative operations.
 ansible all -m file -a "path=/admin-area state=directory owner=root group=admin-group mode=0770" -b
 ```
 
-**Screenshot 28 - Admin Area**
+**Screenshot 26- Admin Area**
 
-![Admin area](screenshots/28-admin-area.png)
+![Screenshot 2026-08-19 at 2 16 21 PM](https://github.com/user-attachments/assets/daec71f0-e690-4016-a2b9-265977e70415)
+
 
 ---
 
@@ -553,9 +556,10 @@ ansible all -m shell -a "setfacl -m g:admin-group:rwx /admin-area" -b
 ansible all -m shell -a "getfacl /admin-area"
 ```
 
-**Screenshot 29 - Admin Area ACL**
+**Screenshot 27 - Admin Area ACL**
 
-![Admin area ACL](screenshots/29-admin-area-acl.png)
+<img width="1440" height="900" alt="Screenshot 2026-08-19 at 2 17 37 PM" src="https://github.com/user-attachments/assets/d7690217-9af0-46a0-860c-0a0bc7b68b0c" />
+
 
 ---
 
@@ -579,9 +583,10 @@ Group verification:
 ansible all -m shell -a "getent group | grep -E 'dev-team|devops-team|admin-group'"
 ```
 
-**Screenshot 30 - Final Verification**
+**Screenshot 28 - Final Verification**
+<img width="1440" height="900" alt="Screenshot 2026-08-19 at 2 19 24 PM" src="https://github.com/user-attachments/assets/36444afa-77bc-40d8-bf4b-d528f9647818" />
 
-![Final verification](screenshots/30-final-verification.png)
+
 
 ---
 
